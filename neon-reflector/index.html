@@ -9,14 +9,14 @@
   <link rel="preload" href="/portfolio/assets/type/wanted-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/portfolio/assets/type/wanted.css">
   <link rel="stylesheet" href="/portfolio/assets/portfolio-book/styles.472aca6e1961.css">
-  <link rel="stylesheet" href="/portfolio/assets/portfolio-book/interior.ca9972c679e4.css">
+  <link rel="stylesheet" href="/portfolio/assets/portfolio-book/interior.8a0763af3365.css">
   <link rel="stylesheet" href="/portfolio/assets/portfolio-book/field-notes.3c67d8564a20.css">
   <link rel="stylesheet" href="/portfolio/assets/portfolio-book/actions.5803c530ddea.css">
-  <script src="/portfolio/assets/portfolio-book/data.3ca746720b6b.js" defer></script>
+  <script src="/portfolio/assets/portfolio-book/data.1de6c20a7e42.js" defer></script>
   <script src="/portfolio/assets/portfolio-book/team.fec8fa02f036.js" defer></script>
   <script src="/portfolio/assets/portfolio-book/title-store.a9229625396b.js" defer></script>
   <script src="/portfolio/assets/portfolio-book/records.575935c4ee29.js" defer></script>
-  <script src="/portfolio/assets/portfolio-book/app.5715dc4f9e54.js" defer></script>
+  <script src="/portfolio/assets/portfolio-book/app.60a5544ce96d.js" defer></script>
   <link rel="canonical" href="https://jhoon8903.github.io/portfolio/neon-reflector/">
   <script>window.BOOK_BASE='/portfolio';</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-H5QT50F0J2"></script>
@@ -38,7 +38,7 @@
     </div>
   </header>
   <main id="main" tabindex="-1"><div class="page-width interior record-page record-neon">
-    <header class="record-title"><div class="record-running"><a href="/portfolio/projects/">← 제 02장 · 게임을 만드는 일</a><span>개발 기록 05 / 07</span></div><div class="record-title-line"><div><p class="record-category">ECS <span>· 개발 중</span></p><h1>Neon Reflector</h1></div></div><p class="record-deck">DOTS 전투를 동일 시드 자동 플레이로 반복 측정해 봇 방어 정책을 조정했습니다.</p></header>
+    <header class="record-title"><div class="record-running"><a href="/portfolio/projects/">← 제 02장 · 게임을 만드는 일</a><span>개발 기록 05 / 08</span></div><div class="record-title-line"><div><p class="record-category">ECS <span>· 개발 중</span></p><h1>Neon Reflector</h1></div></div><p class="record-deck">DOTS 전투를 동일 시드 자동 플레이로 반복 측정해 봇 방어 정책을 조정했습니다.</p></header>
     <section class="record-opening" aria-label="프로젝트 개요"><figure class="record-plate"><div class="project-visual visual-neon"><img src="/portfolio/assets/neon-reflector/play-editor.png" alt="Neon Reflector 실제 화면" loading="lazy"></div><figcaption><span>도판 05</span><span>Neon Reflector 개발 화면</span></figcaption></figure><div class="record-brief"><p class="running-label">이 프로젝트에서 맡은 일</p><h2>개인 R&amp;D</h2><dl class="record-facts"><div><dt>사용 기술</dt><dd>Unity 6 · Entities 1.4 · Jobs · Burst · Addressables</dd></div><div><dt>진행 구분</dt><dd>개발 중</dd></div></dl><div class="record-finding"><span>기록한 결과</span><strong>24.5 → 112.2s</strong><p>동일 시드 n=50 생존 중앙값</p></div><a class="action-button action-primary record-read-link" href="/portfolio/neon-reflector/#overview">담당 범위와 결과 보기</a></div></section>
     <div class="record-body"><aside class="record-contents"><p class="running-label">기록 05의 목차</p><nav aria-label="Neon Reflector 기록 목차"><a href="/portfolio/neon-reflector/#overview"><span>01</span> 핵심 요약</a><a href="/portfolio/neon-reflector/#process"><span>02</span> 구현 과정</a><a href="/portfolio/neon-reflector/#details"><span>03</span> 상세 기록 <small>7개</small></a><details class="record-section-index"><summary><span>상세 항목 찾아보기</span><span class="action-button disclosure-action disclosure-open-label">보기</span><span class="action-button disclosure-action disclosure-close-label">닫기</span></summary><ol><li><a href="/portfolio/neon-reflector/#record-play-record">움직임으로 보는 전투와 ECS.</a></li><li><a href="/portfolio/neon-reflector/#record-3-%EA%B8%B0%EB%8A%A5%EB%B3%B4%EB%8B%A4-%EB%A8%BC%EC%A0%80-%EB%B3%80%EA%B2%BD%EC%9D%B4-%EC%A0%84%ED%8C%8C%EB%90%98%EB%8A%94-%EA%B2%BD%EA%B3%84%EB%A5%BC-%EC%A0%95%ED%96%88%EC%8A%B5%EB%8B%88%EB%8B%A4">기능보다 먼저, 변경이 전파되는 경계를 정했습니다.</a></li><li><a href="/portfolio/neon-reflector/#record-architecture">설정 → 조립 → 시뮬레이션. 렌더링과 측정은 같은 상태를 읽습니다.</a></li><li><a href="/portfolio/neon-reflector/#record-simulation">손으로 반복하던 플레이를 비교 가능한 실험으로 바꿨습니다.</a></li><li><a href="/portfolio/neon-reflector/#record-evidence">“컴퓨터 봇인데 빨리 죽는다.” 방어 우선순위부터 다시 검증했습니다.</a></li><li><a href="/portfolio/neon-reflector/#record-source">설명 옆에, 실제 구현을 놓았습니다.</a></li><li><a href="/portfolio/neon-reflector/#record-8-%EA%B2%B0%EA%B3%BC%EA%B0%80-%EB%82%A8%EB%8A%94-%EA%B0%9C%EB%B0%9C-%EB%A3%A8%ED%94%84">결과가 남는 개발 루프.</a></li></ol></details><a href="/portfolio/neon-reflector/#evidence"><span>04</span> 검증 자료</a></nav><a class="action-button record-index-back" href="/portfolio/projects/">목록 보기</a></aside>
     <article class="record-article">
