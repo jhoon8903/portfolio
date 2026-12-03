@@ -1,0 +1,16 @@
+mode,cycle,phase,before_kib,after_kib,delta_kib
+campaign,4,home-settled,457010,492876,35866
+campaign,4,mode-settled,457581,500154,42573
+campaign,6,home-settled,457243,506426,49183
+campaign,6,mode-settled,457383,511938,54555
+campaign,8,home-settled,458381,510830,52449
+campaign,8,mode-settled,458551,511798,53247
+campaign,10,home-settled,459587,507366,47779
+campaign,10,mode-settled,460443,512738,52295
+endless,4,home-settled,460754,509612,48858
+endless,4,mode-settled,459789,513346,53557
+endless,6,home-settled,460728,509326,48598
+endless,6,mode-settled,460796,513114,52318
+endless,8,home-settled,461000,509818,48818
+endless,8,mode-settled,460964,513598,52634
+endless,10,mode-settled,461216,513275,52059

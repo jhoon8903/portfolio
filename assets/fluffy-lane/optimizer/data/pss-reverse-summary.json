@@ -1,0 +1,26 @@
+[
+  {
+    "mode": "campaign",
+    "phase": "mode-settled",
+    "before": 472.6,
+    "after": 480.6
+  },
+  {
+    "mode": "campaign",
+    "phase": "home-settled",
+    "before": 472.1,
+    "after": 480.1
+  },
+  {
+    "mode": "endless",
+    "phase": "mode-settled",
+    "before": 480.3,
+    "after": 485.2
+  },
+  {
+    "mode": "endless",
+    "phase": "home-settled",
+    "before": 480.2,
+    "after": 485.2
+  }
+]

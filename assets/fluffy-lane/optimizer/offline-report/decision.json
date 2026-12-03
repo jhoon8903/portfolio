@@ -1,0 +1,72 @@
+{
+  "report_only": true,
+  "evidence_complete": true,
+  "memory_improved": false,
+  "pss_samples": 64,
+  "runs": [
+    {
+      "order": "paired-api34",
+      "summary": [
+        {
+          "phase": "campaign/home-settled",
+          "count": 4,
+          "before_kib": 488853.0,
+          "after_kib": 495243.0
+        },
+        {
+          "phase": "campaign/mode-settled",
+          "count": 4,
+          "before_kib": 489404.0,
+          "after_kib": 495763.0
+        },
+        {
+          "phase": "endless/home-settled",
+          "count": 4,
+          "before_kib": 498402.5,
+          "after_kib": 507761.0
+        },
+        {
+          "phase": "endless/mode-settled",
+          "count": 4,
+          "before_kib": 498478.5,
+          "after_kib": 507931.0
+        }
+      ],
+      "lifecycle_complete": true,
+      "pss_complete": true,
+      "memory_improved": false
+    },
+    {
+      "order": "paired-reverse-api34",
+      "summary": [
+        {
+          "phase": "campaign/home-settled",
+          "count": 4,
+          "before_kib": 483463.0,
+          "after_kib": 491626.0
+        },
+        {
+          "phase": "campaign/mode-settled",
+          "count": 4,
+          "before_kib": 483925.0,
+          "after_kib": 492122.0
+        },
+        {
+          "phase": "endless/home-settled",
+          "count": 4,
+          "before_kib": 491732.0,
+          "after_kib": 496804.0
+        },
+        {
+          "phase": "endless/mode-settled",
+          "count": 4,
+          "before_kib": 491816.5,
+          "after_kib": 496867.5
+        }
+      ],
+      "lifecycle_complete": true,
+      "pss_complete": true,
+      "memory_improved": false
+    }
+  ]
+}
