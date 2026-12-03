@@ -39,15 +39,20 @@
   <main id="main" class="optimizer-page" tabindex="-1">
     <p class="optimizer-kicker">UNITY EDITOR TOOL · v0.2.0</p>
     <h1>Memory Optimizer: 후보를 고르고, 바꾸기 전후를 분리해 검증하는 Unity 도구</h1>
-    <p class="optimizer-lead">Memory Optimizer는 Unity Editor 메뉴에서 최적화 후보를 검토하고, 원본 프로젝트를 보존한 격리 사본으로 전후 빌드를 만든 뒤, 수집한 데이터를 오프라인으로 다시 읽어 판정 보고서를 만드는 Git UPM 도구입니다. AI는 조사와 구현 초안을 보조했고, 적용 범위·측정 조건·채택 여부는 제가 정했습니다. 런타임 LLM을 연결하거나 사용하지 않습니다.</p>
+    <p class="optimizer-lead">Memory Optimizer는 읽기 가능한 텍스처와 검토한 변경 diff를 확인하고, 원본 프로젝트를 보존한 격리 사본으로 전후 빌드를 만든 뒤, 수집한 데이터를 오프라인으로 다시 읽어 판정 보고서를 만드는 Git UPM 도구입니다. AI는 조사와 구현 초안을 보조했고, 적용 범위·측정 조건·채택 여부는 제가 정했습니다. 런타임 LLM을 연결하거나 사용하지 않습니다.</p>
 
     <section aria-labelledby="tool"><h2 id="tool">도구가 하는 일과 하지 않는 일</h2>
       <div class="optimizer-grid">
-        <article class="optimizer-card"><p>Editor 메뉴</p><strong>후보 검토</strong><p>Build Layout과 프로젝트 설정을 바탕으로 검토할 후보와 확인할 지표를 정리합니다.</p></article>
+        <article class="optimizer-card"><p>Editor 메뉴</p><strong>후보·diff 검토</strong><p>읽기 가능한 텍스처 후보와 사람이 검토한 변경 diff를 확인하고, 확인할 지표를 정리합니다.</p></article>
         <article class="optimizer-card"><p>격리 실행</p><strong>전후 빌드</strong><p>원본 씬·에셋을 직접 덮어쓰지 않고, 별도 작업 사본에서 before/after 빌드와 관측을 만듭니다.</p></article>
         <article class="optimizer-card"><p>오프라인 재생</p><strong>판정 보고서</strong><p>수집한 JSON·CSV를 다시 읽어 같은 기준으로 비교하고, 채택·보류·제외 사유를 남깁니다.</p></article>
       </div>
-      <p><strong>범위:</strong> 이 도구는 임의의 Unity 씬을 자동으로 다시 쓰지 않습니다. 후보 적용은 사람이 검토한 명시적 변경이고, 도구는 그 변경을 비교 가능한 빌드와 보고서로 남기는 데 집중합니다.</p>
+      <p><strong>범위:</strong> 이 도구는 임의의 Unity 씬을 자동으로 다시 쓰거나 자체 임계값으로 변경을 통과시키지 않습니다. 후보 적용은 사람이 검토한 명시적 변경이고, 도구는 그 변경을 비교 가능한 빌드와 보고서로 남기는 데 집중합니다.</p>
+    </section>
+
+    <section aria-labelledby="ai-process"><h2 id="ai-process">AI와 함께 설계한 검증 과정</h2>
+      <p>AI에게는 Resources와 모드 아이콘의 중복, 그리고 CPU에서 읽을 수 있도록 남아 있는 복사본을 추적할 가설·조사 경로와 재현 가능한 계측·집계 초안을 맡겼습니다. 저는 후보별 변경 diff를 검토하고, API 34 환경·메모리 우선 기준·동일 조건의 전후 순서를 고정했습니다.</p>
+      <p>APK 크기와 프로세스 PSS는 같은 값이 아니므로 분리해 판단했습니다. 최종 후보는 APK 크기는 줄었지만 두 실행 순서 모두 PSS가 높아 보류했습니다. 이 기록에는 AI 사용으로 얻은 속도나 절감 시간을 주장하지 않으며, 측정 결과가 기준을 만족한 경우에만 다음 후보를 검토합니다.</p>
     </section>
 
     <section aria-labelledby="workflow"><h2 id="workflow">후보에서 판정까지의 흐름</h2>
@@ -66,12 +71,17 @@
       </tbody></table>
     </section>
 
+    <section aria-labelledby="tool-validation"><h2 id="tool-validation">도구 자체의 작은 QA fixture 검증</h2>
+      <p>Memory Optimizer v0.2.0의 일반 Unity 진입점으로 작은 QA fixture를 별도 검증했습니다. before-first와 after-first 두 순서에서 APK 빌드·API 34 실행을 모두 마치고 PSS·화면 36개를 수집했습니다. Build Layout·APK·씬/번들 수명·핸들 검사는 통과했지만, 후보의 PSS 회귀 때문에 적용은 보류했습니다.</p>
+      <p>이 결과는 위 게임의 역사적 QA 자료와 별개인 도구 검증입니다. 사람 플레이의 재미, 기기 성능 향상, 또는 AI에 따른 개발 기간 단축을 뜻하지 않습니다.</p>
+    </section>
+
     <section aria-labelledby="gate"><h2 id="gate">숫자가 막은 배포 후보</h2>
       <div class="optimizer-not-adopted"><strong>최종 변경은 메모리 우선 출시 후보로 채택하지 않았습니다.</strong><p>APK는 줄었지만, 실행 순서를 바꾼 두 API 34 PSS 비교에서 최종 변경 후 PSS가 모두 높았습니다. 홈 복귀 기준으로 캠페인은 +6.2 / +8.0 MiB, 주간 도전은 +9.1 / +5.0 MiB였습니다. 여러 변경을 함께 묶어 개별 기여도를 분리할 수 없으므로, 자동 적용 도구의 원클릭 선택지로도 넣지 않았습니다.</p></div>
       <p>Memory Optimizer v0.2.0은 Git UPM으로 프로젝트에 설치해 사용하는 Unity Editor 도구입니다. 이 도구로 원본 QA 자료를 오프라인 재생해 만든 공개 판정 보고서는 64개 PSS 값을 다시 계산했고, 완전한 씬·번들 수명 기록과 함께 회귀 보류 결론을 남겼습니다.</p>
     </section>
 
-    <section aria-labelledby="screens"><h2 id="screens">실제 기기 기록</h2>
+    <section aria-labelledby="screens"><h2 id="screens">API 34 에뮬레이터 화면</h2>
       <div class="optimizer-gallery">
         <figure><a href="/portfolio/assets/fluffy-lane/optimizer/screenshots/home-stable.png"><img src="/portfolio/assets/fluffy-lane/optimizer/screenshots/home-stable.png" alt="한국어 홈 화면의 안정 상태 캡처" loading="lazy"></a><figcaption>한국어 홈 화면 안정 상태</figcaption></figure>
         <figure><a href="/portfolio/assets/fluffy-lane/optimizer/screenshots/campaign-gameplay.png"><img src="/portfolio/assets/fluffy-lane/optimizer/screenshots/campaign-gameplay.png" alt="한국어 캠페인 실제 플레이 화면" loading="lazy"></a><figcaption>캠페인 실제 플레이 화면</figcaption></figure>
