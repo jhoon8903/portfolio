@@ -8,8 +8,9 @@ window.PORTFOLIO_DATA = {
     github: 'https://github.com/jhoon8903',
     portfolio: 'https://jhoon8903.github.io/portfolio/',
     googlePlay: 'https://play.google.com/store/apps/details?id=com.activeadstudio.otterdoku',
-    summary: '캐주얼 게임을 출시까지 완주하고, 성능 문제를 측정해 해결하며, 반복 개발을 다음 사람이 이어받을 구조로 정리하는 Unity 클라이언트 개발자입니다.',
-    coverHeadline: '액션핏에서 게임의 출시와 다음 게임을 맡을 팀의 성장을 함께 책임졌습니다.',
+    summary: 'AI로 게임과 콘텐츠를 만들고, 반복 제작을 자동화해 출시 속도를 올리는 Unity 클라이언트 개발자입니다.',
+    coverHeadline: 'AI로 게임과 콘텐츠를 만들고, 반복 작업을 자동화해 출시 속도를 올립니다.',
+    coverSupport: '시뮬레이션·에셋·배포 루프를 도구로 묶어, 1인 출시부터 팀 스케일까지 같은 방식으로 검증합니다.',
     coverNotes: [
       '편의점 정리왕부터 빠지냥까지, 제가 맡은 타이틀은 모두 메인 개발자로서 MVP부터 직접 개발했습니다. 게임에 따라 출시 직전까지 개발을 이끌거나 라이브 운영까지 맡았습니다. 인턴 5명에게는 각자의 MVP를 맡기고 코드리뷰로 구현 방향을 함께 짚었습니다.',
       '플레이어블 광고를 연구한 이유는 본개발에 투자할 콘셉트를 먼저 가려내기 위해서였습니다. 저장과 UI처럼 타이틀마다 반복되는 기능은 공통 프레임워크로 묶었습니다. 레벨 에디터는 기획자가 개발자를 기다리지 않고 난이도를 직접 조정하고 시험할 수 있도록 설계했습니다.',

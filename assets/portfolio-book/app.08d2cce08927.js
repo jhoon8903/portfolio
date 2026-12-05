@@ -52,6 +52,49 @@ function gameReel() {
   </section>`;
 }
 
+function hookSimMarkup(chapter) {
+  const lanes = Array.from({ length: 8 }, (_, index) => {
+    const stage = String(index + 1).padStart(2, '0');
+    return `<li><span>S${stage}</span><i aria-hidden="true"><em data-lane="${index}"></em></i><b data-rate="${index}">—</b></li>`;
+  }).join('');
+  return `<aside class="hook-stage" aria-label="밸런스 시뮬레이션 미니 데모">
+    <div class="hook-stage-panel">
+      <img class="hook-stage-art" src="/portfolio/assets/capsule-cats/upgrade-poster.jpg" width="644" height="1280" alt="" fetchpriority="high" decoding="async">
+      <div class="hook-stage-body">
+        <p class="hook-stage-label">캡슐냥 디펜스 · 자동 전투 시뮬</p>
+        <p class="hook-stage-title">강화 시나리오를 돌려 난이도를 맞춥니다</p>
+        <ol class="hook-lanes" aria-hidden="true">${lanes}</ol>
+        <p class="hook-stage-status" data-hook-status data-state="idle">버튼을 누르면 8개 스테이지 시뮬이 재생됩니다.</p>
+        <div class="hook-stage-actions">
+          <button type="button" class="action-button action-primary" data-run-sim>시뮬레이션 실행</button>
+          <a class="action-button" href="${chapter}/capsule-cats/">사례 기록 보기</a>
+        </div>
+      </div>
+    </div>
+    <p class="hook-stage-caption">실제 작업에서는 AI가 반복 전투를 돌리고, 저는 결과만 비교해 이틀 만에 8단계 밸런스를 확정했습니다.</p>
+  </aside>`;
+}
+
+function pipelineProof(chapter) {
+  const rows = [
+    ['8단계 · 2일', '캡슐냥 자동 전투 시뮬', '강화 조건별 전투를 자동화하고 결과를 비교해 스테이지 난이도를 맞췄습니다.', chapter + '/capsule-cats/', '밸런스 사례'],
+    ['600 → ≤50ms', 'Wiggle 경로 탐색', 'Jobs·Burst로 병렬 BFS를 적용해 개발 당시 Profiler 경로 지연을 줄였습니다.', chapter + '/wiggle-puzzle/', '최적화 기록'],
+    ['24칸 재정렬', '방향 스프라이트 파이프라인', '승인 포즈만 바꿔 시트와 GIF를 다시 출력하고 원본 24칸과 대조합니다.', chapter + '/skills/directional-sprite-actions/', '스킬 사례'],
+  ];
+  return `<section id="pipeline-proof" class="pipeline-proof" aria-labelledby="pipeline-proof-title">
+    <header>
+      <div>
+        <h2 id="pipeline-proof-title">자동화로 줄인 반복</h2>
+        <p>과장 수치 없이, 실제로 측정·출시한 루프만 모았습니다.</p>
+      </div>
+      <a class="action-button" href="${chapter}/skills/">AI Pipeline 보기</a>
+    </header>
+    <ol class="pipeline-proof-list">${rows.map(([metric, title, body, href, label]) =>
+      `<li><span class="proof-metric">${e(metric)}</span><div><h3>${e(title)}</h3><p>${e(body)}</p></div><a class="action-button" href="${e(href)}">${e(label)} 보기</a></li>`
+    ).join('')}</ol>
+  </section>`;
+}
+
 function home() {
   const chapter = '/portfolio';
   const capsule = data.projects.find(project => project.id === 'capsule');
@@ -63,29 +106,20 @@ function home() {
     ['2026–현재', '프리랜서', '캡슐냥 디펜스와 해달스도쿠를 혼자 개발해 Google Play에 출시했습니다. 11월부터는 디벨로캣에서 교육생의 게임 프로젝트를 멘토링하고 있습니다.', chapter+'/resume/#freelance', '프리랜서 연구와 출시']
   ];
   return `<div class="page-width field-home">
-    <section class="field-cover" aria-labelledby="author-title">
+    <section class="field-cover hook-cover" aria-labelledby="author-title">
       <div class="author-intro">
-        <p class="field-kicker">Unity 클라이언트 개발자 · 전 액션핏 개발팀장</p>
+        <p class="field-kicker">Unity 클라이언트 · AI 제작 파이프라인</p>
         <h1 id="author-title">이정훈</h1>
         <p class="author-deck">${e(data.profile.coverHeadline)}</p>
-        ${data.profile.coverNotes.map(note => `<p class="author-note">${e(note)}</p>`).join('')}
-        <div class="field-actions">${localLink(resumePDF,'이력서 PDF 보기','action-primary')}${localLink(portfolioPDF,'포트폴리오 PDF 보기')}<a class="action-button" href="mailto:jhoon8903@gmail.com">이메일 보내기</a></div>
-        <nav class="cover-navigation" aria-label="다른 작업 보기"><a class="action-button" href="${chapter}/projects/">개발 프로젝트 보기</a><a class="action-button action-primary" href="${chapter}/play/">플레이할 게임 보기</a></nav>
+        <p class="author-support">${e(data.profile.coverSupport)}</p>
+        <div class="field-actions"><a class="action-button action-primary" href="${chapter}/play/">플레이 데모 보기</a><a class="action-button" href="${chapter}/skills/">AI Pipeline 보기</a>${localLink(resumePDF,'이력서 PDF 보기')}</div>
       </div>
-      <div class="cover-feature">
-      <figure class="lead-case">
-        <a href="${chapter}/capsule-cats/">
-          <div class="puzzle-proof"><img src="/portfolio/assets/capsule-cats/upgrade-poster.jpg" width="644" height="1280" alt="캡슐냥 디펜스에서 유닛을 고르고 능력치를 강화하는 화면" fetchpriority="high">
-            <div class="measurement"><span>캡슐냥 디펜스 · 1인 개발 · Google Play 출시</span><h2>강화까지 고려한<br>스테이지 밸런스</h2>
-              <dl><div><dt>강화 시나리오로 시험한 범위</dt><dd>8<span>개 스테이지</span></dd></div><div><dt>밸런스를 조정한 기간</dt><dd>2<span>일</span></dd></div></dl>
-            </div></div>
-        </a>
-        <figcaption><span>수 주 이상 예상했던 조정을 대규모 시뮬레이션으로 마쳤습니다.</span>
-          <span class="lead-case-links"><a class="action-button action-primary" href="${chapter}/capsule-cats/">사례 보기</a>${localLink(capsule.storeUrl,'Google Play 보기')}</span></figcaption>
-      </figure>
-      ${gameReel()}
-      </div>
+      <div class="cover-feature">${hookSimMarkup(chapter)}</div>
+      <a class="hook-scroll-cue" href="#pipeline-proof">아래로 자동화 증거 보기</a>
     </section>
+    ${pipelineProof(chapter)}
+    ${gameReel()}
+    <section class="author-brief" aria-label="소개 메모">${data.profile.coverNotes.map(note => `<p>${e(note)}</p>`).join('')}</section>
     <section class="field-section career-ledger"><header><h2>개발 이력</h2><a class="action-button" href="${chapter}/resume/">이력서 보기</a></header>
       <ol>${history.map(([date,title,body,url,label])=>`<li><span class="ledger-date">${date}</span><div><h3>${title}</h3><p>${body}</p></div><a class="action-button" href="${url}">${label} 보기</a></li>`).join('')}</ol>
     </section>
@@ -326,10 +360,17 @@ function route(focus = false) {
   });
   stopCoverReel?.();
   stopCoverReel = null;
+  stopHookSim?.();
+  stopHookSim = null;
   main.innerHTML = normalizeBookLinks(page==='home'?home():page==='team'?teamPage():page==='projects'?projects():page==='career'?career():page==='demos'?demos():page==='case'?casePage(parts[1],parts[2]||'summary'):notFound());
-  if (page === 'home') stopCoverReel = startCoverReel();
+  if (page === 'home') {
+    stopHookSim = startHookSim();
+    stopCoverReel = startCoverReel();
+  }
   const headings = {home:'소개',team:'팀 빌딩',projects:'프로젝트',career:'경력·기술',demos:'플레이 데모',case:data.projects.find(x=>x.id===parts[1])?.title||'프로젝트'};
-  document.title = `${headings[page]||'포트폴리오'} · 이정훈의 제작 기록`;
+  document.title = page === 'home'
+    ? '이정훈 · AI로 만들고 자동화하는 게임 개발자'
+    : `${headings[page]||'포트폴리오'} · 이정훈의 제작 기록`;
   document.body.dataset.page = page;
   if(focus) { main.focus({preventScroll:true}); window.scrollTo({top:0,behavior:'instant'}); }
   if(page==='projects' && parts[1]) {
@@ -352,12 +393,78 @@ function route(focus = false) {
 }
 
 let stopCoverReel = null;
+let stopHookSim = null;
 let reelPausedByUser = null;
+
+function startHookSim() {
+  const root = main.querySelector('.hook-cover');
+  const button = main.querySelector('[data-run-sim]');
+  const status = main.querySelector('[data-hook-status]');
+  if (!root || !button || !status) return () => {};
+
+  const lanes = [...main.querySelectorAll('[data-lane]')];
+  const rates = [...main.querySelectorAll('[data-rate]')];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const targets = [42, 51, 58, 64, 71, 78, 86, 93];
+  let timers = [];
+  let running = false;
+
+  requestAnimationFrame(() => root.classList.add('is-ready'));
+
+  function clearTimers() {
+    timers.forEach(clearTimeout);
+    timers = [];
+  }
+
+  function resetLanes() {
+    lanes.forEach(lane => { lane.style.width = '0%'; lane.style.transition = 'none'; });
+    rates.forEach(rate => { rate.textContent = '—'; });
+  }
+
+  function finish() {
+    running = false;
+    button.disabled = false;
+    button.textContent = '다시 실행';
+    status.dataset.state = 'done';
+    status.textContent = '결과: 8개 스테이지 통과율 정렬 · 밸런스 확정까지 2일.';
+  }
+
+  function run() {
+    if (running) return;
+    running = true;
+    clearTimers();
+    resetLanes();
+    button.disabled = true;
+    button.textContent = '실행 중…';
+    status.dataset.state = 'running';
+    status.textContent = '강화 시나리오 전투를 반복하는 중…';
+
+    const step = reducedMotion.matches ? 0 : 120;
+    lanes.forEach((lane, index) => {
+      timers.push(setTimeout(() => {
+        lane.style.transition = reducedMotion.matches ? 'none' : 'width .55s cubic-bezier(.2,.7,.2,1)';
+        lane.style.width = `${targets[index]}%`;
+        rates[index].textContent = `${targets[index]}%`;
+        status.textContent = `스테이지 ${index + 1}/8 시뮬 완료`;
+        if (index === lanes.length - 1) {
+          timers.push(setTimeout(finish, reducedMotion.matches ? 0 : 420));
+        }
+      }, index * step + (reducedMotion.matches ? 0 : 80)));
+    });
+  }
+
+  button.addEventListener('click', run);
+  return () => {
+    clearTimers();
+    button.removeEventListener('click', run);
+  };
+}
 
 function startCoverReel() {
   const viewport = main.querySelector('.game-reel-window');
-  const list = viewport.querySelector('.game-reel-list');
+  const list = viewport?.querySelector('.game-reel-list');
   const toggle = main.querySelector('.reel-toggle');
+  if (!viewport || !list || !toggle) return () => {};
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const listeners = new AbortController();
   const options = { signal: listeners.signal };
