@@ -57,37 +57,37 @@ function hookSimMarkup(chapter) {
     const stage = String(index + 1).padStart(2, '0');
     return `<li><span>S${stage}</span><i aria-hidden="true"><em data-lane="${index}"></em></i><b data-rate="${index}">—</b></li>`;
   }).join('');
-  return `<aside class="hook-stage" aria-label="밸런스 시뮬레이션 미니 데모">
+  return `<aside class="hook-stage" aria-label="스테이지 밸런스 실험 데모">
     <div class="hook-stage-panel">
       <img class="hook-stage-art" src="/portfolio/assets/capsule-cats/upgrade-poster.jpg" width="644" height="1280" alt="" fetchpriority="high" decoding="async">
       <div class="hook-stage-body">
-        <p class="hook-stage-label">Live Balance Floor</p>
-        <p class="hook-stage-title">강화 루프를 돌리면 난이도가 정렬됩니다</p>
+        <p class="hook-stage-label">Capsule Cats · 실험 압축</p>
+        <p class="hook-stage-title">같은 조건으로 돌려 난이도 곡선을 맞춥니다</p>
         <ol class="hook-lanes" aria-hidden="true">${lanes}</ol>
-        <p class="hook-stage-status" data-hook-status data-state="idle">버튼을 누르면 8개 스테이지 시뮬이 재생됩니다.</p>
+        <p class="hook-stage-status" data-hook-status data-state="idle">버튼을 누르면 8스테이지 통과율 정렬이 재생됩니다.</p>
         <div class="hook-stage-actions">
-          <button type="button" class="action-button action-primary" data-run-sim>시뮬레이션 실행</button>
-          <a class="action-button" href="${chapter}/capsule-cats/">사례 기록 보기</a>
+          <button type="button" class="action-button action-primary" data-run-sim>실험 재생</button>
+          <a class="action-button" href="${chapter}/capsule-cats/">밸런스 사례 보기</a>
         </div>
       </div>
     </div>
-    <p class="hook-stage-caption">실제 작업에서는 AI가 반복 전투를 돌리고, 저는 결과만 비교해 이틀 만에 8단계 밸런스를 확정했습니다.</p>
+    <p class="hook-stage-caption">강화 시나리오 전투 기록 3,771건을 비교해 8스테이지 난이도를 이틀에 확정한 흐름을 짧게 보여 줍니다.</p>
   </aside>`;
 }
 
 function pipelineProof(chapter) {
   const rows = [
-    ['8단계 · 2일', '캡슐냥 자동 전투 시뮬', '강화 조건별 전투를 자동화하고 결과를 비교해 스테이지 난이도를 맞췄습니다.', chapter + '/capsule-cats/', '밸런스 사례'],
-    ['600 → ≤50ms', 'Wiggle 경로 탐색', 'Jobs·Burst로 병렬 BFS를 적용해 개발 당시 Profiler 경로 지연을 줄였습니다.', chapter + '/wiggle-puzzle/', '최적화 기록'],
-    ['24칸 재정렬', '방향 스프라이트 파이프라인', '승인 포즈만 바꿔 시트와 GIF를 다시 출력하고 원본 24칸과 대조합니다.', chapter + '/skills/directional-sprite-actions/', '스킬 사례'],
+    ['23종 출시', '메인 클라이언트', '액션핏에서 캐주얼 타이틀 출시 과정에 메인 개발·인수 운영으로 붙었고, 이후 1인 출시도 이어갔습니다.', chapter + '/team/#shipped', '타이틀 역할'],
+    ['600 → ≤50ms', '경로 탐색 최적화', 'Wiggle Puzzle에서 Jobs·Burst 병렬 BFS로 Profiler 경로 지연을 줄이고 저사양 기기에서 확인했습니다.', chapter + '/wiggle-puzzle/', '최적화 기록'],
+    ['8단계 · 2일', '조건 고정 밸런스 실험', '캡슐냥에서 강화 시나리오를 반복 실행해 전투 기록을 모은 뒤, 결과를 보고 스테이지 난이도를 맞췄습니다.', chapter + '/capsule-cats/', '밸런스 사례'],
   ];
   return `<section id="pipeline-proof" class="pipeline-proof" aria-labelledby="pipeline-proof-title">
     <header>
       <div>
-        <h2 id="pipeline-proof-title">자동화로 줄인 반복</h2>
-        <p>과장 수치 없이, 실제로 측정·출시한 루프만 모았습니다.</p>
+        <h2 id="pipeline-proof-title">증거로 읽는 능력</h2>
+        <p>출시 · 측정 · 실험. 사이트에 남아 있는 기록만 골랐습니다.</p>
       </div>
-      <a class="action-button" href="${chapter}/skills/">AI Pipeline 보기</a>
+      <a class="action-button" href="${chapter}/projects/">개발 기록 보기</a>
     </header>
     <ol class="pipeline-proof-list">${rows.map(([metric, title, body, href, label]) =>
       `<li><span class="proof-metric">${e(metric)}</span><div><h3>${e(title)}</h3><p>${e(body)}</p></div><a class="action-button" href="${e(href)}">${e(label)} 보기</a></li>`
@@ -109,14 +109,14 @@ function home() {
     <section class="field-cover hook-cover" aria-labelledby="author-title">
       <div class="hook-atmosphere" aria-hidden="true"></div>
       <div class="author-intro">
-        <p class="field-kicker">Unity · AI Game Ops</p>
+        <p class="field-kicker">Unity Client · Casual Ship</p>
         <h1 id="author-title">이정훈</h1>
         <p class="author-deck">${e(data.profile.coverHeadline)}</p>
         <p class="author-support">${e(data.profile.coverSupport)}</p>
-        <div class="field-actions"><a class="action-button action-primary" href="${chapter}/play/">플레이 데모 보기</a><a class="action-button" href="${chapter}/skills/">AI Pipeline 보기</a>${localLink(resumePDF,'이력서 PDF 보기')}</div>
+        <div class="field-actions"><a class="action-button action-primary" href="${chapter}/play/">플레이 데모 보기</a><a class="action-button" href="${chapter}/projects/">개발 기록 보기</a>${localLink(resumePDF,'이력서 PDF 보기')}</div>
       </div>
       <div class="cover-feature">${hookSimMarkup(chapter)}</div>
-      <a class="hook-scroll-cue" href="#pipeline-proof">자동화 증거로 이동</a>
+      <a class="hook-scroll-cue" href="#pipeline-proof">능력 증거로 이동</a>
     </section>
     ${pipelineProof(chapter)}
     ${gameReel()}
@@ -370,7 +370,7 @@ function route(focus = false) {
   }
   const headings = {home:'소개',team:'팀 빌딩',projects:'프로젝트',career:'경력·기술',demos:'플레이 데모',case:data.projects.find(x=>x.id===parts[1])?.title||'프로젝트'};
   document.title = page === 'home'
-    ? '이정훈 · AI로 만들고 자동화하는 게임 개발자'
+    ? '이정훈 · 출시·측정·실험하는 Unity 클라이언트'
     : `${headings[page]||'포트폴리오'} · 이정훈의 제작 기록`;
   document.body.dataset.page = page;
   if(focus) { main.focus({preventScroll:true}); window.scrollTo({top:0,behavior:'instant'}); }
@@ -425,9 +425,9 @@ function startHookSim() {
   function finish() {
     running = false;
     button.disabled = false;
-    button.textContent = '다시 실행';
+    button.textContent = '다시 재생';
     status.dataset.state = 'done';
-    status.textContent = '결과: 8개 스테이지 통과율 정렬 · 밸런스 확정까지 2일.';
+    status.textContent = '결과: 통과율 곡선 정렬 · 8스테이지 확정까지 2일.';
   }
 
   function run() {
@@ -436,9 +436,9 @@ function startHookSim() {
     clearTimers();
     resetLanes();
     button.disabled = true;
-    button.textContent = '실행 중…';
+    button.textContent = '실험 중…';
     status.dataset.state = 'running';
-    status.textContent = '강화 시나리오 전투를 반복하는 중…';
+    status.textContent = '강화 조건을 고정한 전투를 반복하는 중…';
 
     const step = reducedMotion.matches ? 0 : 120;
     lanes.forEach((lane, index) => {
@@ -446,7 +446,7 @@ function startHookSim() {
         lane.style.transition = reducedMotion.matches ? 'none' : 'width .55s cubic-bezier(.2,.7,.2,1)';
         lane.style.width = `${targets[index]}%`;
         rates[index].textContent = `${targets[index]}%`;
-        status.textContent = `스테이지 ${index + 1}/8 시뮬 완료`;
+        status.textContent = `스테이지 ${index + 1}/8 실험 반영`;
         if (index === lanes.length - 1) {
           timers.push(setTimeout(finish, reducedMotion.matches ? 0 : 420));
         }

@@ -183,11 +183,11 @@ body[data-page="home"] :is(.header, #main) .action-button:focus-visible {
 }
 
 .hook-cover .author-deck {
-  max-width: 14em;
+  max-width: 18em;
   margin: 22px 0 0;
   color: var(--ns-signal);
-  font: 800 clamp(1.35rem, 2.6vw, 2.05rem) / 1.28 var(--ns-latin);
-  letter-spacing: -.045em;
+  font: 800 clamp(1.25rem, 2.35vw, 1.85rem) / 1.32 var(--ns-latin);
+  letter-spacing: -.04em;
   word-break: keep-all;
 }
 
