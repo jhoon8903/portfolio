@@ -61,8 +61,8 @@ function hookSimMarkup(chapter) {
     <div class="hook-stage-panel">
       <img class="hook-stage-art" src="/portfolio/assets/capsule-cats/upgrade-poster.jpg" width="644" height="1280" alt="" fetchpriority="high" decoding="async">
       <div class="hook-stage-body">
-        <p class="hook-stage-label">캡슐냥 디펜스 · 자동 전투 시뮬</p>
-        <p class="hook-stage-title">강화 시나리오를 돌려 난이도를 맞춥니다</p>
+        <p class="hook-stage-label">Live Balance Floor</p>
+        <p class="hook-stage-title">강화 루프를 돌리면 난이도가 정렬됩니다</p>
         <ol class="hook-lanes" aria-hidden="true">${lanes}</ol>
         <p class="hook-stage-status" data-hook-status data-state="idle">버튼을 누르면 8개 스테이지 시뮬이 재생됩니다.</p>
         <div class="hook-stage-actions">
@@ -107,15 +107,16 @@ function home() {
   ];
   return `<div class="page-width field-home">
     <section class="field-cover hook-cover" aria-labelledby="author-title">
+      <div class="hook-atmosphere" aria-hidden="true"></div>
       <div class="author-intro">
-        <p class="field-kicker">Unity 클라이언트 · AI 제작 파이프라인</p>
+        <p class="field-kicker">Unity · AI Game Ops</p>
         <h1 id="author-title">이정훈</h1>
         <p class="author-deck">${e(data.profile.coverHeadline)}</p>
         <p class="author-support">${e(data.profile.coverSupport)}</p>
         <div class="field-actions"><a class="action-button action-primary" href="${chapter}/play/">플레이 데모 보기</a><a class="action-button" href="${chapter}/skills/">AI Pipeline 보기</a>${localLink(resumePDF,'이력서 PDF 보기')}</div>
       </div>
       <div class="cover-feature">${hookSimMarkup(chapter)}</div>
-      <a class="hook-scroll-cue" href="#pipeline-proof">아래로 자동화 증거 보기</a>
+      <a class="hook-scroll-cue" href="#pipeline-proof">자동화 증거로 이동</a>
     </section>
     ${pipelineProof(chapter)}
     ${gameReel()}
