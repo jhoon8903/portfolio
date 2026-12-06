@@ -26,7 +26,7 @@
  const workstation = document.createElement('div');
  workstation.id = 'workstation-foreground';
  workstation.setAttribute('aria-hidden','true');
- workstation.innerHTML = '<img class="workstation-desk" src="assets/desk.png" alt=""><img class="workstation-cat" src="assets/developer-cat-workstation.png" alt="">';
+ workstation.innerHTML = '<img class="workstation-desk" src="assets/studio/desk.png" alt=""><img class="workstation-cat" src="assets/studio/developer-cat-workstation.png" alt="">';
  document.body.append(workstation);
 
  function updateWorkstation(position,moving=false) {

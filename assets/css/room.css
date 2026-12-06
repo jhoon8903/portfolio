@@ -19,7 +19,7 @@
   background-color:#f5efe4;
   background-image:
    linear-gradient(90deg,rgb(248 246 237 / .74) 0%,rgb(248 246 237 / .30) 27%,transparent 53%,rgb(248 246 237 / .18) 100%),
-   url(assets/studio-master.png);
+   url(../studio/studio-master.png);
   background-repeat:no-repeat;
   /* cover eliminates side bands on ultrawide viewports while retaining one image */
   background-size:100% 100%,var(--room-art-width) auto;
@@ -67,7 +67,7 @@
  body::before {
   background-image:
    linear-gradient(90deg,rgb(248 246 237 / .80) 0%,rgb(248 246 237 / .42) 48%,rgb(248 246 237 / .12) 100%),
-   url(assets/studio-master.png);
+   url(../studio/studio-master.png);
  }
  #workstation-foreground { height:min(calc(var(--lane) * .96),132px); }
 }
@@ -80,7 +80,7 @@
   background-color:#f5efe4;
   background-image:
    linear-gradient(90deg,rgb(248 246 237 / .72) 0%,rgb(248 246 237 / .26) 31%,transparent 56%,rgb(248 246 237 / .14) 100%),
-   url(assets/studio-master.png);
+   url(../studio/studio-master.png);
   background-repeat:no-repeat;
   background-size:100% 100%,var(--print-art-width) auto;
   background-position:center,var(--print-art-left) var(--print-art-top);
@@ -88,7 +88,7 @@
  .print-screen[data-chapter="c8"]::after {
   content:""; position:absolute; z-index:1; pointer-events:none;
   left:0; right:0; bottom:48px; height:94px;
-  background-image:url(assets/developer-cat-workstation.png),url(assets/desk.png);
+  background-image:url(../studio/developer-cat-workstation.png),url(../studio/desk.png);
   background-repeat:no-repeat;
   /* 151.2px desk: cat centre = desk left + 46% of its width.  Both wheel
      rows land at the print strip's shared 15% floor inset (y 837.9). */

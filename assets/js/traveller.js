@@ -2,7 +2,7 @@
 (() => {
  const motionStylesheet = document.createElement('link');
  motionStylesheet.rel = 'stylesheet';
- motionStylesheet.href = 'cat-motion.css';
+ motionStylesheet.href = 'assets/css/cat-motion.css';
  document.head.append(motionStylesheet);
  const route = document.querySelector('#journey');
  const lane = document.querySelector('#walkway-stage');
@@ -21,10 +21,10 @@
  dustLayer.setAttribute('aria-hidden', 'true');
  lane.append(dustLayer);
  const frames = {
-  idle: 'assets/developer-cat.png',
-  stride: 'assets/developer-cat-stride.png',
-  jump: 'assets/developer-cat-jump.png',
-  workstation: 'assets/developer-cat-workstation.png'
+  idle: 'assets/studio/developer-cat.png',
+  stride: 'assets/studio/developer-cat-stride.png',
+  jump: 'assets/studio/developer-cat-jump.png',
+  workstation: 'assets/studio/developer-cat-workstation.png'
  };
  const frameImages = Object.fromEntries(Object.entries(frames).map(([name,src]) => {
   const frame = new Image(); frame.src = src; return [name,frame];
@@ -226,7 +226,7 @@
  },true);
 
  const roomImage = new Image();
- roomImage.src = 'assets/studio-master.png';
+ roomImage.src = 'assets/studio/studio-master.png';
  let artworkReady = false;
  const artwork = Promise.all([roomImage.decode(),window.studioWalkway.ready,...Object.values(frameImages).map(frame=>frame.decode())]).then(()=>{artworkReady=true;});
  function printScenery() {

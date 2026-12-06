@@ -1687,7 +1687,7 @@ async function preparePrint() {
         const contents = document.createElement("nav");
         contents.className = "print-contents";
         contents.setAttribute("aria-label", "포트폴리오 목차");
-        contents.innerHTML = `<a class="print-brand" href="#print-0"><img src="assets/developer-cat.png" alt="">이정훈의 게임 제작소</a>
+        contents.innerHTML = `<a class="print-brand" href="#print-0"><img src="assets/studio/developer-cat.png" alt="">이정훈의 게임 제작소</a>
           <div>${chapters.map(chapter => `<a href="#print-${pages.findIndex(page => page.chapter.id === chapter.id)}"${chapter.id === "c1" ? ' aria-current="page"' : ""}>${chapter.name}</a>`).join("")}</div>`;
         a.prepend(contents);
       }
