@@ -1,107 +1,11 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Unity Memory Optimizer의 후보 검토, 격리 빌드, 오프라인 데이터 재생과 판정 보고서 제작 기록입니다.">
-  <title>Memory Optimizer · 검증 가능한 Unity 최적화 도구</title>
-  <link rel="preload" href="/portfolio/assets/type/wanted-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/portfolio/assets/type/wanted.css">
-  <link rel="stylesheet" href="/portfolio/assets/portfolio-book/styles.472aca6e1961.css">
-  <link rel="stylesheet" href="/portfolio/assets/portfolio-book/interior.eae7bb2b5f67.css">
-  <style>
-    .optimizer-page { max-width: 72rem; margin: 0 auto; padding: 4rem 1.25rem 6rem; }
-    .optimizer-kicker { color: #7a4a20; font-weight: 700; letter-spacing: .03em; }
-    .optimizer-lead { max-width: 52rem; font-size: 1.125rem; line-height: 1.8; }
-    .optimizer-page h1 { max-width: 20ch; margin: .3rem 0 1rem; font-size: clamp(2.15rem, 5vw, 4.2rem); line-height: 1.16; }
-    .optimizer-page h2 { margin-top: 3rem; font-size: clamp(1.45rem, 3vw, 2.25rem); }
-    .optimizer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0; }
-    .optimizer-card { padding: 1.25rem; border: 1px solid #d8d0c7; border-radius: .8rem; background: #fff; }
-    .optimizer-card strong { display: block; margin-top: .3rem; font-size: 1.7rem; }
-    .optimizer-card p { margin-bottom: 0; color: #514a43; }
-    .optimizer-table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; }
-    .optimizer-table th, .optimizer-table td { padding: .8rem; border-bottom: 1px solid #d8d0c7; text-align: left; vertical-align: top; }
-    .optimizer-table th { background: #f6f2ed; }
-    .optimizer-not-adopted { padding: 1.25rem; border-left: .35rem solid #a84b35; background: #fff3ed; }
-    .optimizer-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-    .optimizer-gallery img { display: block; width: 100%; border-radius: .75rem; }
-    .optimizer-links { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.5rem 0; }
-    @media (max-width: 42rem) { .optimizer-grid, .optimizer-gallery { grid-template-columns: 1fr; } .optimizer-page { padding-top: 2.25rem; } }
-  </style>
-  <link rel="canonical" href="https://jhoon8903.github.io/portfolio/memory-optimizer/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="refresh" content="0;url=../#c5/memory">
+<title>이정훈의 게임 제작소</title>
 </head>
-<body>
-  <a class="skip" href="#main">본문 바로가기</a>
-  <header class="header"><div class="header-inner">
-    <a class="brand" href="/portfolio/" aria-label="이정훈 포트폴리오 홈"><span>이정훈 <small>게임 개발 기록</small></span></a>
-    <nav aria-label="주요 메뉴"><a href="/portfolio/">표지</a><a href="/portfolio/projects/">개발 기록</a><a href="/portfolio/fluffy-lane/">복슬골목 붕어빵 퍼즐</a></nav>
-  </div></header>
-  <main id="main" class="optimizer-page" tabindex="-1">
-    <p class="optimizer-kicker">UNITY EDITOR TOOL · v0.2.0</p>
-    <h1>Memory Optimizer: 후보를 고르고, 바꾸기 전후를 분리해 검증하는 Unity 도구</h1>
-    <p class="optimizer-lead">Memory Optimizer는 읽기 가능한 텍스처와 검토한 변경 diff를 확인하고, 원본 프로젝트를 보존한 격리 사본으로 전후 빌드를 만든 뒤, 수집한 데이터를 오프라인으로 다시 읽어 판정 보고서를 만드는 Git UPM 도구입니다. AI는 조사와 구현 초안을 보조했고, 적용 범위·측정 조건·채택 여부는 제가 정했습니다. 런타임 LLM을 연결하거나 사용하지 않습니다.</p>
-
-    <section aria-labelledby="tool"><h2 id="tool">도구가 하는 일과 하지 않는 일</h2>
-      <div class="optimizer-grid">
-        <article class="optimizer-card"><p>Editor 메뉴</p><strong>후보·diff 검토</strong><p>읽기 가능한 텍스처 후보와 사람이 검토한 변경 diff를 확인하고, 확인할 지표를 정리합니다.</p></article>
-        <article class="optimizer-card"><p>격리 실행</p><strong>전후 빌드</strong><p>원본 씬·에셋을 직접 덮어쓰지 않고, 별도 작업 사본에서 before/after 빌드와 관측을 만듭니다.</p></article>
-        <article class="optimizer-card"><p>오프라인 재생</p><strong>판정 보고서</strong><p>수집한 JSON·CSV를 다시 읽어 같은 기준으로 비교하고, 채택·보류·제외 사유를 남깁니다.</p></article>
-      </div>
-      <p><strong>범위:</strong> 이 도구는 임의의 Unity 씬을 자동으로 다시 쓰거나 자체 임계값으로 변경을 통과시키지 않습니다. 후보 적용은 사람이 검토한 명시적 변경이고, 도구는 그 변경을 비교 가능한 빌드와 보고서로 남기는 데 집중합니다.</p>
-    </section>
-
-    <section aria-labelledby="ai-process"><h2 id="ai-process">AI와 함께 설계한 검증 과정</h2>
-      <p>AI에게는 Resources와 모드 아이콘의 중복, 그리고 CPU에서 읽을 수 있도록 남아 있는 복사본을 추적할 가설·조사 경로와 재현 가능한 계측·집계 초안을 맡겼습니다. 저는 후보별 변경 diff를 검토하고, API 34 환경·메모리 우선 기준·동일 조건의 전후 순서를 고정했습니다.</p>
-      <p>APK 크기와 프로세스 PSS는 같은 값이 아니므로 분리해 판단했습니다. 최종 후보는 APK 크기는 줄었지만 두 실행 순서 모두 PSS가 높아 보류했습니다. 이 기록에는 AI 사용으로 얻은 속도나 절감 시간을 주장하지 않으며, 측정 결과가 기준을 만족한 경우에만 다음 후보를 검토합니다.</p>
-    </section>
-
-    <section aria-labelledby="workflow"><h2 id="workflow">후보에서 판정까지의 흐름</h2>
-      <ol class="record-process"><li><span aria-hidden="true">01</span><div><h3>후보를 검토한다</h3><p>Editor 메뉴에서 중복·패키징·런타임 확인 대상을 고르고, 변경 전에 어떤 수치가 통과 기준인지 기록합니다.</p></div></li><li><span aria-hidden="true">02</span><div><h3>전후를 분리해 실행한다</h3><p>원본 프로젝트를 보존한 작업 사본에서 before/after 빌드를 만들고 같은 기기·순서·정착 시간을 적용합니다.</p></div></li><li><span aria-hidden="true">03</span><div><h3>데이터를 오프라인으로 재생한다</h3><p>빌드가 끝난 뒤에도 저장된 이벤트, Build Layout, JSON·CSV를 재생해 표와 보고서를 다시 생성합니다. 결과가 나쁘면 변경은 채택하지 않습니다.</p></div></li></ol>
-      <figure class="record-plate"><a href="/portfolio/assets/fluffy-lane/optimizer/screenshots/memory-optimizer-editor-window.png" target="_blank" rel="noopener" aria-label="Memory Optimizer Unity Editor 창 원본 해상도로 보기"><img src="/portfolio/assets/fluffy-lane/optimizer/screenshots/memory-optimizer-editor-window.png" width="1660" height="1878" loading="lazy" decoding="async" alt="Unity Editor 안에서 Memory Optimizer가 Read/Write 후보를 선택해 검토하는 화면"></a><figcaption>Unity 6.3 QA 프로젝트 · Android API 34 · 선택한 Read/Write 후보 검토 화면. 이미지를 선택하면 원본 해상도로 열립니다.</figcaption></figure>
-    </section>
-
-    <section aria-labelledby="historical"><h2 id="historical">실제 게임에서 남긴 별도 실험 기록</h2>
-      <p>아래 수치는 복슬골목 붕어빵 퍼즐에서 먼저 수행한 실제 Android API 34 QA 실험의 원자료입니다. 이 역사적 실험은 새 도구가 원래 게임플레이 연구를 실행했다는 뜻이 아닙니다. Memory Optimizer는 이처럼 분리된 전후 자료를 검토·재생·판정하는 흐름을 위해 만들었습니다.</p>
-      <p>당시 홈은 상주시킨 채 캠페인·주간 도전 씬만 Addressables로 로드하고, 홈 복귀에서 같은 핸들을 해제했습니다. 두 모드가 각각 들고 있던 오디오·폰트·타이틀 이미지와 맛 아이콘도 공유 경계를 다시 정리했습니다. 20회 진입과 20회 복귀에서 씬·번들 상태를 기록했으며, 이 값은 버튼을 눌러 첫 화면이 나타나는 로딩 시간 측정값이 아닙니다.</p>
-      <table class="optimizer-table"><thead><tr><th>확인한 값</th><th>결과</th><th>해석</th></tr></thead><tbody>
-        <tr><th>APK 크기</th><td>210.24 → 188.88 MiB</td><td>Addressables 도입 직후 대비 21.37 MiB 감소. 스토어 다운로드 크기와는 다른 APK 파일 크기입니다.</td></tr>
-        <tr><th>번들 중복 경로</th><td>168 → 137</td><td>분석기가 보고한 경로 수이며, 이 숫자만으로 메모리 절감량을 계산하지 않았습니다.</td></tr>
-        <tr><th>전환 상태</th><td>진입 20회·복귀 20회</td><td>진입은 씬 2개·번들 7개, 복귀는 홈 1개·번들 4개로 기록했습니다.</td></tr>
-        <tr><th>관측 포함 전환 중앙값</th><td>캠페인 5.43초 · 주간 5.40초 · 복귀 3.54초</td><td>각 전환 뒤 1.5초 관측 대기를 포함한 값입니다.</td></tr>
-      </tbody></table>
-    </section>
-
-    <section aria-labelledby="tool-validation"><h2 id="tool-validation">도구 자체의 작은 QA fixture 검증</h2>
-      <p>Memory Optimizer v0.2.0의 일반 Unity 진입점으로 작은 QA fixture를 별도 검증했습니다. before-first와 after-first 두 순서에서 APK 빌드·API 34 실행을 모두 마치고 PSS·화면 36개를 수집했습니다. Build Layout·APK·씬/번들 수명·핸들 검사는 통과했지만, 후보의 PSS 회귀 때문에 적용은 보류했습니다.</p>
-      <p>이 결과는 위 게임의 역사적 QA 자료와 별개인 도구 검증입니다. 사람 플레이의 재미, 기기 성능 향상, 또는 AI에 따른 개발 기간 단축을 뜻하지 않습니다.</p>
-    </section>
-
-    <section aria-labelledby="gate"><h2 id="gate">숫자가 막은 배포 후보</h2>
-      <div class="optimizer-not-adopted"><strong>최종 변경은 메모리 우선 출시 후보로 채택하지 않았습니다.</strong><p>APK는 줄었지만, 실행 순서를 바꾼 두 API 34 PSS 비교에서 최종 변경 후 PSS가 모두 높았습니다. 홈 복귀 기준으로 캠페인은 +6.2 / +8.0 MiB, 주간 도전은 +9.1 / +5.0 MiB였습니다. 여러 변경을 함께 묶어 개별 기여도를 분리할 수 없으므로, 자동 적용 도구의 원클릭 선택지로도 넣지 않았습니다.</p></div>
-      <p>Memory Optimizer v0.2.0은 Git UPM으로 프로젝트에 설치해 사용하는 Unity Editor 도구입니다. 이 도구로 원본 QA 자료를 오프라인 재생해 만든 공개 판정 보고서는 64개 PSS 값을 다시 계산했고, 완전한 씬·번들 수명 기록과 함께 회귀 보류 결론을 남겼습니다.</p>
-    </section>
-
-    <section aria-labelledby="screens"><h2 id="screens">API 34 에뮬레이터 화면</h2>
-      <div class="optimizer-gallery">
-        <figure><a href="/portfolio/assets/fluffy-lane/optimizer/screenshots/home-stable.png"><img src="/portfolio/assets/fluffy-lane/optimizer/screenshots/home-stable.png" alt="한국어 홈 화면의 안정 상태 캡처" loading="lazy"></a><figcaption>한국어 홈 화면 안정 상태</figcaption></figure>
-        <figure><a href="/portfolio/assets/fluffy-lane/optimizer/screenshots/campaign-gameplay.png"><img src="/portfolio/assets/fluffy-lane/optimizer/screenshots/campaign-gameplay.png" alt="한국어 캠페인 실제 플레이 화면" loading="lazy"></a><figcaption>캠페인 실제 플레이 화면</figcaption></figure>
-      </div>
-    </section>
-
-    <section aria-labelledby="evidence"><h2 id="evidence">재현·검토 자료</h2>
-      <p>공개 자료는 APK나 개인 환경 정보를 포함하지 않는 요약·이벤트 데이터입니다. 수치의 범위와 한계는 원래의 QA 결과 문서에 맞춰 유지했습니다.</p>
-      <div class="optimizer-links">
-        <a class="action-button action-primary" href="/portfolio/assets/fluffy-lane/optimizer/offline-report/">오프라인 판정 보고서 보기</a>
-        <a class="action-button" href="/portfolio/assets/fluffy-lane/optimizer/offline-report/samples.csv">재계산 PSS 64개 CSV</a>
-        <a class="action-button" href="/portfolio/assets/fluffy-lane/optimizer/offline-report/decision.json">도구 판정 JSON</a>
-        <a class="action-button action-primary" href="/portfolio/assets/fluffy-lane/optimizer/data/pss-forward-summary.json">PSS 정방향 요약 JSON</a>
-        <a class="action-button" href="/portfolio/assets/fluffy-lane/optimizer/data/pss-reverse-summary.json">PSS 역순 요약 JSON</a>
-        <a class="action-button" href="/portfolio/assets/fluffy-lane/optimizer/data/addressables-matched-pss.csv">Addressables PSS CSV</a>
-        <a class="action-button" href="/portfolio/assets/fluffy-lane/optimizer/data/mode-transition-events.jsonl">42개 전환 이벤트 JSONL</a>
-        <a class="action-button" href="/portfolio/fluffy-lane/">게임 제작 기록으로 돌아가기</a>
-      </div>
-    </section>
-  </main>
-  <footer class="footer"><div><a href="/portfolio/">이정훈의 제작 기록 <small>2026.12</small></a></div></footer>
-</body>
+<body><p><a href="../#c5/memory">새 포트폴리오에서 열기</a></p></body>
 </html>

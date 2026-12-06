@@ -1,0 +1,100 @@
+/* One studio, not a backdrop per chapter.  The image is painted once behind
+   the reading area and the floor lane; objects.js adds only foreground props. */
+:root {
+ --room-world-height:calc(100dvh - var(--head) - var(--foot));
+ --room-art-width:max(100vw,calc(var(--room-world-height) * 1.74));
+ /* Source floor is at 56% of its rendered width; its walkable row is held
+    just above the lower lane fascia at every viewport size. */
+ --room-art-y:calc((var(--room-world-height) - (var(--lane) * .15)) - (var(--room-art-width) * .56));
+ --room-floor-anchor-x:27.5%;
+ --room-floor-anchor-y:82%;
+}
+
+@media screen {
+ html { background:var(--paper); }
+ body { background:transparent; isolation:isolate; }
+ body::before {
+  content:""; position:fixed; z-index:0; pointer-events:none;
+  left:0; right:0; top:var(--head); height:var(--room-world-height);
+  background-color:#f5efe4;
+  background-image:
+   linear-gradient(90deg,rgb(248 246 237 / .74) 0%,rgb(248 246 237 / .30) 27%,transparent 53%,rgb(248 246 237 / .18) 100%),
+   url(assets/studio-master.png);
+  background-repeat:no-repeat;
+  /* cover eliminates side bands on ultrawide viewports while retaining one image */
+  background-size:100% 100%,var(--room-art-width) auto;
+  background-position:center,center var(--room-art-y);
+ }
+ #journey,#walkway-stage { position:relative; z-index:1; background:transparent; }
+ #journey > section { background:transparent; }
+ #journey > section::before { content:none; }
+ #walkway-stage { border-top:0; }
+ #walkway { position:relative; z-index:1; }
+ /* The cat's final canvas anchor is 27.5% / 82%, over the room's real chair. */
+ #walkway-stage::after {
+  content:""; position:absolute; z-index:0; pointer-events:none;
+  inset:0; background:linear-gradient(180deg,transparent 0%,rgb(85 60 38 / .05) 100%);
+ }
+ /* The final camera turns toward the empty wall.  The only desk/chair is the
+    foreground asset below, so its seated cat can cover the empty chair. */
+ body:has(#c8 .is-current)::before {
+  /* Zoom the right side enough that the source desk is out of this camera. */
+  --room-c8-width:max(265vw,calc(var(--room-world-height) * 1.74));
+  --room-c8-y:calc((var(--room-world-height) - (var(--lane) * .15)) - (var(--room-c8-width) * .56));
+  background-size:100% 100%,var(--room-c8-width) auto;
+  background-position:center,right var(--room-c8-y);
+ }
+ #workstation-foreground {
+  --workstation-reveal:0;
+  position:fixed; z-index:4; pointer-events:none;
+  left:var(--room-floor-anchor-x); bottom:var(--foot);
+  height:calc(var(--lane) * .96); width:auto; aspect-ratio:532 / 317;
+  opacity:0; transform:translate(-50%,calc((1 - var(--workstation-reveal)) * 24px));
+  transition:opacity .12s ease-out,transform .2s cubic-bezier(.2,.8,.2,1);
+ }
+ #workstation-foreground.is-visible { opacity:var(--workstation-reveal); }
+ .workstation-desk { display:block; width:100%; height:auto; }
+ .workstation-cat {
+  position:absolute; z-index:1; width:60%; height:auto;
+  left:46%; bottom:-2%; transform:translateX(-50%);
+  opacity:0; transition:opacity .1s ease-out;
+  filter:drop-shadow(0 2px 1px rgb(73 55 39 / .16));
+ }
+ #workstation-foreground.is-seated .workstation-cat { opacity:1; }
+}
+
+@media screen and (max-width:720px) {
+ body::before {
+  background-image:
+   linear-gradient(90deg,rgb(248 246 237 / .80) 0%,rgb(248 246 237 / .42) 48%,rgb(248 246 237 / .12) 100%),
+   url(assets/studio-master.png);
+ }
+ #workstation-foreground { height:min(calc(var(--lane) * .96),132px); }
+}
+
+@media print {
+ /* The PDF strip samples the same wall and floor coordinates in traveller.js. */
+ .print-screen { position:relative; isolation:isolate; background:transparent; }
+ .print-screen::before {
+  content:""; position:absolute; z-index:-1; inset:0; pointer-events:none;
+  background-color:#f5efe4;
+  background-image:
+   linear-gradient(90deg,rgb(248 246 237 / .72) 0%,rgb(248 246 237 / .26) 31%,transparent 56%,rgb(248 246 237 / .14) 100%),
+   url(assets/studio-master.png);
+  background-repeat:no-repeat;
+  background-size:100% 100%,var(--print-art-width) auto;
+  background-position:center,var(--print-art-left) var(--print-art-top);
+ }
+ .print-screen[data-chapter="c8"]::after {
+  content:""; position:absolute; z-index:1; pointer-events:none;
+  left:0; right:0; bottom:48px; height:94px;
+  background-image:url(assets/developer-cat-workstation.png),url(assets/desk.png);
+  background-repeat:no-repeat;
+  /* 151.2px desk: cat centre = desk left + 46% of its width.  Both wheel
+     rows land at the print strip's shared 15% floor inset (y 837.9). */
+  background-size:90.72px auto,151.2px auto;
+  background-position:344.6px calc(100% - 14.1px),320.4px calc(100% - 14.1px);
+ }
+ .print-walkway { background:transparent; border-top:0; z-index:1; }
+ #workstation-foreground { display:none!important; }
+}
